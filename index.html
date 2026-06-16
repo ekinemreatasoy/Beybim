@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Beybim — Planlamadan ilk yaşa, yanında</title>
+<meta name="description" content="Beybim; planlama, hamilelik, lohusalık ve 0–24 ay bebek gelişimini tek uygulamada toplayan, Türkiye'ye özel anne-bebek rehberin. Hafta hafta takip, sağlık araçları, beslenme, mental sağlık ve daha fazlası." />
+<meta property="og:title" content="Beybim — Planlamadan ilk yaşa, yanında" />
+<meta property="og:description" content="Türkiye'ye özel anne-bebek yolculuğu rehberin. Hafta hafta takip, sağlık araçları, lohusalık modu ve bebek gelişimi." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300..800;1,6..12,400&family=Varela+Round&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --coral:#FF5A5F; --coral-deep:#E83C49; --peach:#FFB199; --blush:#FFE2D9;
+    --sage:#7FB069; --mustard:#F2BF58; --baby-blue:#B5D5E0;
+    --cream:#FBF6F1; --surface:#FFFFFF; --stroke:#EFE6DD;
+    --ink:#2B2A28; --ink-muted:#6B6660; --ink-soft:#9A938B;
+    --radius-s:14px; --radius:22px; --radius-l:32px; --radius-xl:40px;
+    --shadow-sm:0 4px 16px rgba(43,42,40,.06);
+    --shadow:0 18px 50px -18px rgba(232,60,73,.28);
+    --shadow-soft:0 24px 60px -24px rgba(43,42,40,.18);
+    --maxw:1180px;
+    --font-head:'Varela Round', system-ui, sans-serif;
+    --font-body:'Nunito Sans', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4,.brand{font-family:var(--font-head);font-weight:400;line-height:1.12;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--coral-deep);background:var(--blush);
+    padding:7px 14px;border-radius:999px;
+  }
+  .eyebrow svg{width:15px;height:15px}
+
+  
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;cursor:pointer;
+    font-family:var(--font-body);font-weight:700;font-size:1rem;
+    padding:15px 26px;border-radius:999px;border:none;
+    transition:transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+    will-change:transform;
+  }
+  .btn:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+  .btn-primary{background:linear-gradient(135deg,var(--coral),var(--coral-deep));color:#fff;box-shadow:var(--shadow)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 55px -16px rgba(232,60,73,.42)}
+  .btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--stroke);box-shadow:var(--shadow-sm)}
+  .btn-ghost:hover{transform:translateY(-2px);border-color:var(--peach)}
+  .store-btn{
+    display:inline-flex;align-items:center;gap:12px;cursor:pointer;
+    background:var(--ink);color:#fff;padding:12px 22px;border-radius:16px;
+    transition:transform .2s ease, box-shadow .2s ease;box-shadow:var(--shadow-sm);
+  }
+  .store-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft)}
+  .store-btn svg{width:26px;height:26px;flex:none}
+  .store-btn .small{font-size:.66rem;line-height:1;opacity:.8;font-weight:600}
+  .store-btn .big{font-family:var(--font-head);font-size:1.12rem;line-height:1.15}
+  .store-btn.disabled{background:#cfc6bd;cursor:not-allowed;color:#fff}
+  .store-btn.disabled:hover{transform:none}
+
+  /* ---------- Nav ---------- */
+  header.nav{position:fixed;top:14px;left:0;right:0;z-index:50}
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    background:rgba(255,255,255,.78);backdrop-filter:blur(14px);
+    border:1px solid var(--stroke);border-radius:999px;
+    padding:11px 14px 11px 20px;box-shadow:var(--shadow-sm);
+    margin-left:16px;margin-right:16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: inherit;
+}
+
+.brand-mark {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+    overflow: hidden;
+
+    flex-shrink: 0;
+}
+
+.brand-mark img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 12px; /* iOS app icon görünümü */
+}
+  .brand-mark svg{width:21px;height:21px;color:#fff}
+  .nav-links{display:flex;align-items:center;gap:6px}
+  .nav-links a{
+    padding:9px 15px;border-radius:999px;color:var(--ink-muted);font-weight:600;font-size:.95rem;
+    transition:color .2s ease,background-color .2s ease;
+  }
+  .nav-links a:hover{color:var(--ink);background:var(--blush)}
+  .nav-cta{display:flex;align-items:center;gap:10px}
+  .menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;color:var(--ink)}
+  .menu-toggle svg{width:26px;height:26px}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:150px 0 90px;overflow:hidden}
+  .blob{position:absolute;border-radius:50%;filter:blur(8px);opacity:.55;z-index:0;pointer-events:none}
+  .blob-1{width:520px;height:520px;background:radial-gradient(circle at 30% 30%,var(--blush),transparent 70%);top:-120px;right:-120px}
+  .blob-2{width:460px;height:460px;background:radial-gradient(circle at 30% 30%,var(--baby-blue),transparent 70%);bottom:-160px;left:-160px;opacity:.4}
+  .blob-3{width:340px;height:340px;background:radial-gradient(circle at 30% 30%,var(--peach),transparent 70%);top:160px;left:38%;opacity:.3}
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .hero h1{font-size:clamp(2.5rem,5.4vw,4.05rem);margin:22px 0 18px}
+  .hero h1 .accent{color:var(--coral-deep)}
+  .hero p.lead{font-size:1.2rem;color:var(--ink-muted);max-width:30ch}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+  .rating{display:flex;align-items:center;gap:13px;margin-top:26px;color:var(--ink-muted);font-size:.95rem}
+  .stars{display:flex;gap:3px}
+  .stars svg{width:19px;height:19px;color:var(--mustard)}
+  .avatars{display:flex}
+  .avatars span{
+    width:34px;height:34px;border-radius:50%;border:2px solid var(--cream);margin-left:-10px;
+    background:linear-gradient(135deg,var(--peach),var(--blush));
+    display:grid;place-items:center;font-size:.8rem;font-weight:800;color:var(--coral-deep);
+  }
+  .avatars span:first-child{margin-left:0}
+
+  /* ---------- Phone mockup ---------- */
+  .phone{
+    position:relative;width:300px;aspect-ratio:300/610;margin:0 auto;
+    background:linear-gradient(160deg,#2f2e2c,#444240);
+    border-radius:46px;padding:13px;box-shadow:var(--shadow-soft);
+  }
+  .phone::after{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:120px;height:26px;background:#2f2e2c;border-radius:0 0 16px 16px;z-index:3}
+  .phone-screen{
+    position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;
+    background:linear-gradient(170deg,var(--blush),var(--cream) 55%,var(--baby-blue));
+    display:flex;align-items:center;justify-content:center;
+  }
+  .phone-screen img{width:100%;height:100%;object-fit:cover}
+  .hero-phone-wrap{position:relative}
+  .hero-phone-wrap .phone{transform:rotate(3deg)}
+  .floating-card{
+    position:absolute;background:var(--surface);border:1px solid var(--stroke);
+    border-radius:18px;padding:13px 16px;box-shadow:var(--shadow-soft);
+    display:flex;align-items:center;gap:11px;z-index:4;
+  }
+  .floating-card .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+  .floating-card .ic svg{width:20px;height:20px;color:#fff}
+  .floating-card b{font-family:var(--font-head);font-size:.98rem;display:block}
+  .floating-card small{color:var(--ink-soft);font-size:.78rem}
+  .fc-1{top:60px;left:-46px;animation:float 5s ease-in-out infinite}
+  .fc-2{bottom:96px;right:-40px;animation:float 5s ease-in-out infinite .8s}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+  /* placeholder slot */
+  .slot{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    border:2.5px dashed rgba(232,60,73,.45);border-radius:34px;margin:0;
+    background:repeating-linear-gradient(135deg,rgba(255,255,255,.35),rgba(255,255,255,.35) 14px,rgba(255,226,217,.5) 14px,rgba(255,226,217,.5) 28px);
+    color:var(--coral-deep);text-align:center;padding:20px;
+  }
+  .slot svg{width:42px;height:42px;opacity:.7}
+  .slot .label{font-family:var(--font-head);font-size:1.05rem;color:var(--ink)}
+  .slot .hint{font-size:.74rem;color:var(--ink-soft);max-width:20ch;line-height:1.45}
+
+  /* ---------- Sections ---------- */
+  section{position:relative}
+  .section-pad{padding:84px 0}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 54px}
+  .section-head h2{font-size:clamp(2rem,3.6vw,2.9rem);margin:14px 0 14px}
+  .section-head p{color:var(--ink-muted);font-size:1.1rem}
+
+  /* trust strip */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:60px}
+  .stat{background:var(--surface);border:1px solid var(--stroke);border-radius:var(--radius);padding:26px 22px;text-align:center;box-shadow:var(--shadow-sm)}
+  .stat .num{font-family:var(--font-head);font-size:2.3rem;color:var(--coral-deep);line-height:1}
+  .stat .cap{color:var(--ink-muted);font-size:.92rem;margin-top:8px}
+
+  /* features */
+  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .feature{
+    background:var(--surface);border:1px solid var(--stroke);border-radius:var(--radius-l);
+    padding:30px 28px;box-shadow:var(--shadow-sm);
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .feature:hover{transform:translateY(-6px);box-shadow:var(--shadow-soft);border-color:var(--peach)}
+  .feature .fic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin-bottom:20px}
+  .feature .fic svg{width:27px;height:27px;color:#fff}
+  .feature h3{font-size:1.32rem;margin-bottom:9px}
+  .feature p{color:var(--ink-muted);font-size:1rem}
+
+  /* journey */
+  .journey{background:linear-gradient(180deg,transparent,var(--blush) 40%,transparent)}
+  .journey-track{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+  .phase{
+    background:var(--surface);border:1px solid var(--stroke);border-radius:var(--radius-l);
+    padding:28px 22px;text-align:center;box-shadow:var(--shadow-sm);position:relative;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .phase:hover{transform:translateY(-5px);box-shadow:var(--shadow-soft)}
+  .phase .pnum{font-family:var(--font-head);font-size:.85rem;color:var(--ink-soft);letter-spacing:.1em}
+  .phase .pic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;margin:14px auto 16px}
+  .phase .pic svg{width:30px;height:30px;color:#fff}
+  .phase h3{font-size:1.28rem;margin-bottom:7px}
+  .phase p{color:var(--ink-muted);font-size:.95rem}
+
+  /* showcase */
+  .showcase-rail{display:flex;gap:28px;overflow-x:auto;padding:14px 4px 30px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .showcase-rail::-webkit-scrollbar{height:8px}
+  .showcase-rail::-webkit-scrollbar-thumb{background:var(--peach);border-radius:99px}
+  .showcase-item{flex:0 0 auto;scroll-snap-align:center;text-align:center}
+  .showcase-item .cap{margin-top:16px;font-family:var(--font-head);font-size:1.05rem}
+  .showcase-item .sub{color:var(--ink-soft);font-size:.85rem;margin-top:2px}
+
+  /* privacy */
+  .privacy{background:linear-gradient(135deg,var(--ink),#3a3733);color:#fff;border-radius:var(--radius-xl);padding:54px 48px;position:relative;overflow:hidden}
+  .privacy::before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,177,153,.25),transparent 70%);top:-120px;right:-80px}
+  .privacy-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+  .privacy h2{font-size:clamp(1.9rem,3vw,2.6rem);margin-bottom:16px}
+  .privacy p{color:rgba(255,255,255,.78);font-size:1.05rem}
+  .privacy-list{display:grid;gap:16px}
+  .pv-item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px 20px}
+  .pv-item .pvic{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:none}
+  .pv-item .pvic svg{width:21px;height:21px;color:var(--peach)}
+  .pv-item b{font-family:var(--font-head);font-weight:400;font-size:1.05rem;display:block;margin-bottom:3px}
+  .pv-item small{color:rgba(255,255,255,.66);font-size:.9rem;line-height:1.5}
+
+  /* cta band */
+  .cta-band{text-align:center;background:linear-gradient(135deg,var(--peach),var(--coral));border-radius:var(--radius-xl);padding:60px 40px;color:#fff;position:relative;overflow:hidden}
+  .cta-band::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.25),transparent 50%)}
+  .cta-band h2{font-size:clamp(2rem,3.6vw,2.9rem);position:relative;z-index:1;color:#fff}
+  .cta-band p{position:relative;z-index:1;color:rgba(255,255,255,.9);margin:14px auto 28px;max-width:46ch;font-size:1.1rem}
+  .cta-band .hero-cta{justify-content:center;position:relative;z-index:1}
+  .cta-band .store-btn{background:#fff;color:var(--ink)}
+  .cta-band .store-btn .small{opacity:.65}
+
+  /* footer */
+  footer{padding:64px 0 40px;border-top:1px solid var(--stroke);margin-top:84px}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px}
+  .foot-brand p{color:var(--ink-muted);margin-top:14px;max-width:30ch;font-size:.95rem}
+  .foot-col h4{font-family:var(--font-head);font-size:1rem;margin-bottom:14px}
+  .foot-col a{display:block;color:var(--ink-muted);padding:6px 0;font-size:.95rem;transition:color .2s ease}
+  .foot-col a:hover{color:var(--coral-deep)}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid var(--stroke);color:var(--ink-soft);font-size:.88rem}
+  .disclaimer{background:var(--blush);border-radius:16px;padding:16px 20px;color:var(--ink-muted);font-size:.88rem;margin-top:28px;display:flex;gap:12px;align-items:flex-start}
+  .disclaimer svg{width:20px;height:20px;color:var(--coral-deep);flex:none;margin-top:2px}
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;gap:54px;text-align:center}
+    .hero p.lead{margin-inline:auto}
+    .hero-cta,.rating{justify-content:center}
+    .features-grid{grid-template-columns:repeat(2,1fr)}
+    .journey-track{grid-template-columns:repeat(2,1fr)}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .privacy-grid{grid-template-columns:1fr;gap:30px}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:680px){
+    .nav-links{
+      display:none;position:absolute;top:72px;left:16px;right:16px;flex-direction:column;align-items:stretch;
+      background:var(--surface);border:1px solid var(--stroke);border-radius:24px;padding:12px;box-shadow:var(--shadow-soft);
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{padding:13px 16px}
+    .nav .nav-cta .btn-primary{display:none}
+    .menu-toggle{display:block}
+    .features-grid{grid-template-columns:1fr}
+    .journey-track{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .privacy{padding:40px 26px}
+    .section-pad{padding:64px 0}
+    .hero{padding:128px 0 70px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <nav class="nav-inner" aria-label="Ana menü">
+    <a class="brand" href="#top" aria-label="Beybim ana sayfa">
+      <span class="brand-mark" aria-hidden="true">
+        <img src="screens/icon.png" alt="">
+      </span>
+      Beybim
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#features">Özellikler</a>
+      <a href="#journey">Yolculuk</a>
+      <a href="#screens">Ekranlar</a>
+      <a href="#privacy">Gizlilik</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#download" class="btn btn-primary">Ücretsiz indir</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç/kapat" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <span class="blob blob-1"></span>
+  <span class="blob blob-2"></span>
+  <span class="blob blob-3"></span>
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <span class="eyebrow">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 15.6 6.7 18.1l1-5.8L3.5 8.2l5.9-.9L12 2z"/></svg>
+        Türkiye'ye özel anne-bebek rehberi
+      </span>
+      <h1>Planlamadan ilk yaşa,<br><span class="accent">hep yanında.</span></h1>
+      <p class="lead">Hamilelik haftalarından lohusalığa, bebek gelişiminden mental sağlığa — tüm yolculuğun tek, sıcak bir uygulamada.</p>
+      <div class="hero-cta">
+        <a href="#download" class="store-btn" aria-label="App Store'dan indir">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.36 1.43c.06 1.06-.34 2.08-1 2.83-.69.78-1.78 1.38-2.84 1.3-.08-1.02.4-2.08 1.03-2.78.7-.78 1.9-1.36 2.81-1.35zM20.5 17.2c-.5 1.16-.74 1.68-1.39 2.7-.9 1.43-2.18 3.2-3.76 3.22-1.4.01-1.76-.92-3.66-.91-1.9.01-2.3.93-3.7.92-1.58-.02-2.79-1.62-3.7-3.04-2.52-3.98-2.79-8.65-1.23-11.13 1.1-1.76 2.85-2.79 4.49-2.79 1.67 0 2.72.92 4.1.92 1.34 0 2.15-.92 4.09-.92 1.46 0 3.01.8 4.11 2.18-3.61 1.98-3.02 7.13.35 8.85z"/></svg>
+          <span><span class="small">İndir</span><span class="big">App Store</span></span>
+        </a>
+        <span class="store-btn disabled" aria-label="Google Play yakında" title="Yakında">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3c-.3.3-.5.7-.5 1.3v16.8c0 .6.2 1 .5 1.3l.1.1L13 12.6v-.2L3.7 2.2l-.1.1zM16.5 15.9l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1-.1zM15.9 16.5l-3.2-3.2L3.6 22.5c.4.3.9.3 1.6 0l10.7-6zM5.2 1.5c-.7-.4-1.2-.3-1.6 0l9.1 9.1 3.2-3.2L5.2 1.5z"/></svg>
+          <span><span class="small">Yakında</span><span class="big">Google Play</span></span>
+        </span>
+      </div>
+      <div class="rating">
+        <div class="avatars" aria-hidden="true">
+          <span>EA</span><span>ZK</span><span>SY</span><span>Mö</span>
+        </div>
+        <div class="stars" aria-label="5 üzerinden 4.9 puan">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 15.6 6.7 18.1l1-5.8L3.5 8.2l5.9-.9L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 15.6 6.7 18.1l1-5.8L3.5 8.2l5.9-.9L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 15.6 6.7 18.1l1-5.8L3.5 8.2l5.9-.9L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 15.6 6.7 18.1l1-5.8L3.5 8.2l5.9-.9L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 15.6 6.7 18.1l1-5.8L3.5 8.2l5.9-.9L12 2z"/></svg>
+        </div>
+        <span><strong>4.9</strong> · binlerce anne adayının seçimi</span>
+      </div>
+    </div>
+
+    <div class="hero-phone-wrap reveal">
+      <!-- Yüzen mini kartlar (dekoratif) -->
+      <div class="floating-card fc-1">
+        <span class="ic" style="background:linear-gradient(135deg,var(--coral),var(--coral-deep))">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2 5 4-12 2 7h6"/></svg>
+        </span>
+        <div><b>24. hafta</b><small>Bebek bir mısır koçanı kadar</small></div>
+      </div>
+      <div class="floating-card fc-2">
+        <span class="ic" style="background:linear-gradient(135deg,var(--sage),#5f9150)">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.2l-3.5-3.5L4 14.2l5 5 11-11-1.5-1.5z"/></svg>
+        </span>
+        <div><b>Su · 1.4 L</b><small>Bugünkü takibin</small></div>
+      </div>
+
+      <!-- ====================================================== -->
+      <!-- HERO TELEFON — ekran görselini buraya koy.             -->
+      <!-- Değiştirmek için aşağıdaki <div class="slot">...</div> -->
+      <!-- yerine: <img src="screens/bugun.png" alt="Bugün ekranı"> -->
+      <!-- ====================================================== -->
+      <div class="phone">
+        <div class="phone-screen">
+          <img src="screens/bugun.png" alt="Bugün ekranı">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><div class="num" data-count="40">40</div><div class="cap">hafta hamilelik rehberi</div></div>
+      <div class="stat"><div class="num" data-count="20" data-suffix="+">20+</div><div class="cap">sağlık & takip aracı</div></div>
+      <div class="stat"><div class="num" data-count="24">24</div><div class="cap">ay bebek gelişimi</div></div>
+      <div class="stat"><div class="num" data-count="100" data-suffix="%">100%</div><div class="cap">veriler cihazında</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="section-pad" id="features">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 15.6 6.7 18.1l1-5.8L3.5 8.2l5.9-.9L12 2z"/></svg>
+        Her şey tek yerde
+      </span>
+      <h2>Yolculuğunun her adımında yanında</h2>
+      <p>Tek tek uygulamalar yerine; takip, içerik ve destek bir arada — sade ve sıcak.</p>
+    </div>
+
+    <div class="features-grid">
+      <article class="feature reveal">
+        <div class="fic" style="background:linear-gradient(135deg,var(--coral),var(--coral-deep))">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </div>
+        <h3>Hafta hafta hamilelik</h3>
+        <p>Bebeğin bu hafta ne kadar büyüdü, sende neler değişiyor, ne denemelisin — gün gün rehber.</p>
+      </article>
+
+      <article class="feature reveal">
+        <div class="fic" style="background:linear-gradient(135deg,var(--baby-blue),#7fb3c4)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2 5 4-12 2 7h6"/></svg>
+        </div>
+        <h3>Sağlık takip araçları</h3>
+        <p>Tekme sayacı, kasılma timer'ı, tansiyon, kilo, kan şekeri, su, uyku ve randevular — hepsi elinin altında.</p>
+      </article>
+
+      <article class="feature reveal">
+        <div class="fic" style="background:linear-gradient(135deg,var(--peach),var(--coral))">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.3-9.3-8.6C1 9.3 2.4 6 5.5 5.5 7.4 5.2 9.1 6.1 12 8.8c2.9-2.7 4.6-3.6 6.5-3.3 3.1.5 4.5 3.8 2.8 6.9C19 16.7 12 21 12 21z"/></svg>
+        </div>
+        <h3>Lohusalık modu</h3>
+        <p>Doğum sonrası en kritik dönem: emzirme, sağma, bez takibi, iyileşme günlüğü ve nazik bir dil.</p>
+      </article>
+
+      <article class="feature reveal">
+        <div class="fic" style="background:linear-gradient(135deg,var(--mustard),#d99f3a)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5.5 21a7 7 0 0 1 13 0"/></svg>
+        </div>
+        <h3>Bebek gelişimi 0–24 ay</h3>
+        <p>Büyüme persentilleri, Türkiye aşı takvimi, gelişim basamakları, ek gıda ve hatıralar.</p>
+      </article>
+
+      <article class="feature reveal">
+        <div class="fic" style="background:linear-gradient(135deg,var(--sage),#5f9150)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3v18M5 3v8a3 3 0 0 0 6 0M19 3c-1.7 0-3 2-3 4.5S17.3 12 19 12v9"/></svg>
+        </div>
+        <h3>Beslenme & egzersiz</h3>
+        <p>Türk mutfağına uygun tarifler, trimester'a göre egzersizler, pelvik taban rutini ve yiyecek güvenliği rehberi.</p>
+      </article>
+
+      <article class="feature reveal">
+        <div class="fic" style="background:linear-gradient(135deg,var(--coral),var(--peach))">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A4.5 4.5 0 0 0 5 6.5c0 1 .3 1.8.8 2.5A4.5 4.5 0 0 0 7 17.5 4 4 0 0 0 11 21c.6 0 1-.4 1-1V4a2 2 0 0 0-2.5-2zM14.5 2A4.5 4.5 0 0 1 19 6.5c0 1-.3 1.8-.8 2.5A4.5 4.5 0 0 1 17 17.5 4 4 0 0 1 13 21c-.6 0-1-.4-1-1V4a2 2 0 0 1 2.5-2z"/></svg>
+        </div>
+        <h3>Mental sağlık & EPDS</h3>
+        <p>Mood günlüğü, nefes egzersizleri ve Edinburgh doğum sonrası depresyon taraması — kendin için de buradayız.</p>
+      </article>
+    </div>
+
+    <!-- Doğuma hazırlık — geniş öne çıkan kart -->
+    <article class="feature reveal" style="margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;padding:30px">
+      <div class="fic" style="background:linear-gradient(135deg,var(--coral-deep),var(--coral));margin:0;width:64px;height:64px;border-radius:20px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:30px;height:30px"><path d="M9 11H5a2 2 0 0 0-2 2v7h18v-7a2 2 0 0 0-2-2h-4M9 11V5a3 3 0 0 1 6 0v6M9 11h6"/></svg>
+      </div>
+      <div>
+        <h3>Doğuma hazırlık</h3>
+        <p>Doğum planı (PDF olarak paylaş), hastane çantası kontrol listesi, acil bilgiler ve yakın hastane bulma — büyük gün için hazır ol.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ JOURNEY ============ -->
+<section class="section-pad journey" id="journey">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        Tek uygulama, dört dönem
+      </span>
+      <h2>Seninle birlikte büyüyen bir uygulama</h2>
+      <p>Beybim hangi dönemdeysen ona göre değişir; içerik ve araçlar kendiliğinden sana uyar.</p>
+    </div>
+    <div class="journey-track">
+      <div class="phase reveal">
+        <div class="pnum">01</div>
+        <div class="pic" style="background:linear-gradient(135deg,var(--mustard),#d99f3a)">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 15.6 6.7 18.1l1-5.8L3.5 8.2l5.9-.9L12 2z"/></svg>
+        </div>
+        <h3>Planlama</h3>
+        <p>Hazırlık dönemi, döngü ve sağlıklı başlangıç ipuçları.</p>
+      </div>
+      <div class="phase reveal">
+        <div class="pnum">02</div>
+        <div class="pic" style="background:linear-gradient(135deg,var(--coral),var(--coral-deep))">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.3-9.3-8.6C1 9.3 2.4 6 5.5 5.5 7.4 5.2 9.1 6.1 12 8.8c2.9-2.7 4.6-3.6 6.5-3.3 3.1.5 4.5 3.8 2.8 6.9C19 16.7 12 21 12 21z"/></svg>
+        </div>
+        <h3>Hamilelik</h3>
+        <p>Hafta hafta takip, sağlık araçları ve doğuma hazırlık.</p>
+      </div>
+      <div class="phase reveal">
+        <div class="pnum">03</div>
+        <div class="pic" style="background:linear-gradient(135deg,var(--peach),var(--coral))">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M3 12a9 9 0 0 1 18 0M3 12a9 9 0 0 0 18 0"/></svg>
+        </div>
+        <h3>Lohusalık</h3>
+        <p>İlk 6 hafta: iyileşme, emzirme ve şefkatli destek.</p>
+      </div>
+      <div class="phase reveal">
+        <div class="pnum">04</div>
+        <div class="pic" style="background:linear-gradient(135deg,var(--baby-blue),#7fb3c4)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5.5 21a7 7 0 0 1 13 0"/></svg>
+        </div>
+        <h3>Bebek</h3>
+        <p>0–24 ay gelişim, aşılar, ek gıda ve hatıralar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCREENS SHOWCASE ============ -->
+<section class="section-pad" id="screens">
+  <div class="wrap">
+
+    <div class="section-head reveal">
+      <span class="eyebrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="2" width="14" height="20" rx="3"/>
+          <path d="M11 18h2"/>
+        </svg>
+        Uygulamadan kareler
+      </span>
+
+      <h2>Sade, sıcak ve anlaşılır</h2>
+      <p>
+        Aşağıdaki telefon çerçevelerine ekran görsellerini yerleştir.
+      </p>
+    </div>
+
+    <div class="showcase-rail">
+
+      <!-- Bugün -->
+      <div class="showcase-item reveal">
+        <div class="phone">
+          <div class="phone-screen">
+            <img src="screens/bugun.png" alt="Bugün ekranı">
+          </div>
+        </div>
+
+        <div class="cap">Bugün</div>
+        <div class="sub">Günlük özet & hızlı kayıt</div>
+      </div>
+
+      <!-- Hafta -->
+      <div class="showcase-item reveal">
+        <div class="phone">
+          <div class="phone-screen">
+            <img src="screens/hafta.png" alt="Hafta ekranı">
+          </div>
+        </div>
+
+        <div class="cap">Hafta detayı</div>
+        <div class="sub">Bebek & sen, bu hafta</div>
+      </div>
+
+      <!-- Araçlar -->
+      <div class="showcase-item reveal">
+        <div class="phone">
+          <div class="phone-screen">
+            <img src="screens/araclar.png" alt="Araçlar ekranı">
+          </div>
+        </div>
+
+        <div class="cap">Araçlar</div>
+        <div class="sub">Takip araçları ve hesaplayıcılar</div>
+      </div>
+
+      <!-- Bebek -->
+      <div class="showcase-item reveal">
+        <div class="phone">
+          <div class="phone-screen">
+            <img src="screens/bebek.png" alt="Bebek ekranı">
+          </div>
+        </div>
+
+        <div class="cap">Bebek</div>
+        <div class="sub">Büyüme, aşı, hatıralar</div>
+      </div>
+
+      <!-- Mental -->
+      <div class="showcase-item reveal">
+        <div class="phone">
+          <div class="phone-screen">
+            <img src="screens/mental.png" alt="Mental ekranı">
+          </div>
+        </div>
+
+        <div class="cap">Mental</div>
+        <div class="sub">Ruh hali ve kendine bakım</div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<!-- ============ PRIVACY ============ -->
+<section class="section-pad" id="privacy">
+  <div class="wrap">
+    <div class="privacy reveal">
+      <div class="privacy-grid">
+        <div>
+          <span class="eyebrow" style="background:rgba(255,255,255,.12);color:#fff">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Gizlilik önce gelir
+          </span>
+          <h2>Verilerin sana ait, cihazında kalır</h2>
+          <p>Beybim hassas anne-bebek verilerini bulutta toplamadan, cihazında saklar. KVKK uyumlu, şeffaf ve reklamsız.</p>
+        </div>
+        <div class="privacy-list">
+          <div class="pv-item">
+            <span class="pvic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            <div><b>Cihazda saklama</b><small>Mood, sağlık ve bebek verilerin senin telefonunda kalır.</small></div>
+          </div>
+          <div class="pv-item">
+            <span class="pvic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4M12 3l7 3v6c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6l7-3z"/></svg></span>
+            <div><b>KVKK uyumlu</b><small>Aydınlatma metni ve açık rıza ilkeleriyle şeffaf.</small></div>
+          </div>
+          <div class="pv-item">
+            <span class="pvic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></svg></span>
+            <div><b>Reklamsız & izlemesiz</b><small>Seni takip eden üçüncü taraf reklam ağı yok.</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+      <span>Beybim bilgilendirme amaçlıdır ve tıbbi tavsiye, tanı veya tedavi yerine geçmez. Sağlığınla ilgili kararlarda her zaman hekimine danış.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOWNLOAD CTA ============ -->
+<section class="section-pad" id="download">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2>Bu yolculukta yalnız değilsin</h2>
+      <p>Beybim'i indir; planlamadan ilk yaşa kadar her adımda sıcak bir el yanında olsun.</p>
+      <div class="hero-cta">
+        <a href="#" class="store-btn" aria-label="App Store'dan indir">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.36 1.43c.06 1.06-.34 2.08-1 2.83-.69.78-1.78 1.38-2.84 1.3-.08-1.02.4-2.08 1.03-2.78.7-.78 1.9-1.36 2.81-1.35zM20.5 17.2c-.5 1.16-.74 1.68-1.39 2.7-.9 1.43-2.18 3.2-3.76 3.22-1.4.01-1.76-.92-3.66-.91-1.9.01-2.3.93-3.7.92-1.58-.02-2.79-1.62-3.7-3.04-2.52-3.98-2.79-8.65-1.23-11.13 1.1-1.76 2.85-2.79 4.49-2.79 1.67 0 2.72.92 4.1.92 1.34 0 2.15-.92 4.09-.92 1.46 0 3.01.8 4.11 2.18-3.61 1.98-3.02 7.13.35 8.85z"/></svg>
+          <span><span class="small">İndir</span><span class="big">App Store</span></span>
+        </a>
+        <span class="store-btn disabled" title="Yakında"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3c-.3.3-.5.7-.5 1.3v16.8c0 .6.2 1 .5 1.3l.1.1L13 12.6v-.2L3.7 2.2l-.1.1z"/></svg><span><span class="small">Yakında</span><span class="big">Google Play</span></span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="Beybim ana sayfa">
+      <span class="brand-mark" aria-hidden="true">
+        <img src="screens/icon.png" alt="">
+      </span>
+      Beybim
+    </a>
+        <p>Planlamadan ilk yaşa, Türkiye'ye özel anne-bebek yolculuğu rehberin.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Ürün</h4>
+        <a href="#features">Özellikler</a>
+        <a href="#journey">Yolculuk</a>
+        <a href="#screens">Ekranlar</a>
+        <a href="#download">İndir</a>
+      </div>
+      <div class="foot-col">
+        <h4>Şirket</h4>
+        <a href="#">Hakkımızda</a>
+        <a href="#">İletişim</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="foot-col">
+        <h4>Yasal</h4>
+        <a href="gizlilik.html">Gizlilik Politikası</a>
+        <a href="kvkk.html">KVKK Aydınlatma Metni</a>
+        <a href="#">Kullanım Koşulları</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Beybim. Tüm hakları saklıdır.</span>
+      <span>Sevgiyle yapıldı · Türkiye</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobil menü
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Scroll reveal
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Sayaç animasyonu
+    const counters = document.querySelectorAll('[data-count]');
+    const cio = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        const target = +el.dataset.count;
+        const suffix = el.dataset.suffix || '';
+        let cur = 0;
+        const step = Math.max(1, Math.round(target / 38));
+        const tick = () => {
+          cur += step;
+          if (cur >= target) { el.textContent = target + suffix; }
+          else { el.textContent = cur + suffix; requestAnimationFrame(tick); }
+        };
+        tick();
+        cio.unobserve(el);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(c => cio.observe(c));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+</script>
+</body>
+</html>
